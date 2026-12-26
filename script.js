@@ -224,8 +224,8 @@ function getError(id, value) {
     if (value.length < 3 || value.length > 100) return "الاسم من 3 إلى 100 حرف";
     if (!/^[A-Za-z\u0621-\u065F ]+$/.test(value)) return "الاسم أحرف عربية أو إنجليزية فقط";
   }
-  if (id === "studentId" && !/^[0-9]{8}$/.test(value)) {
-    return "الرقم الجامعي 8 أرقام فقط";
+  if (id === "studentId" && !/^[0-9]{10}$/.test(value)) {
+    return "الرقم الجامعي 10 أرقام فقط";
   }
   if (id === "email") {
     if (value.length > 100 || input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
