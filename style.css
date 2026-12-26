@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f3f6f8; color: #173a4a; }
+header { background: #173a4a; color: #fff; padding: 16px; text-align: center; }
+header h1 { margin: 0 0 4px; }
+header p { margin: 0; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+footer { text-align: center; padding: 16px; font-size: 13px; }
+
+#steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; list-style: none; }
+#steps button { width: 100%; }
+
+.card { background: #fff; border: 1px solid #d5dfe4; border-radius: 10px; padding: 16px; }
+
+button { font: inherit; padding: 10px; border: 1px solid #0b7a80; border-radius: 6px; background: #fff; color: #0b7a80; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+#steps button.active, #form button { background: #0b7a80; color: #fff; }
+#steps button:disabled:not(.active) { opacity: .5; }
+
+#options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+#options button { line-height: 1.8; }
+
+#booking { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+#slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
+
+/* ألوان حالات الفترات */
+#slots .free, .legend .free { background: #e3f5ef; }
+#slots .booked, .legend .booked { background: #fde2e4; border-color: #c62839; color: #9b1c2b; }
+.break { background: #e6e9ec; }
+#slots .break { grid-column: 1 / -1; text-align: center; padding: 10px; border-radius: 6px; }
+#slots .selected { background: #0b7a80; color: #fff; }
+
+.legend { display: flex; gap: 8px; list-style: none; padding: 0; }
+.legend li { padding: 4px 12px; border-radius: 4px; border: 1px solid #ccc; }
+
+label { display: block; margin-top: 10px; }
+input { width: 100%; padding: 8px; font: inherit; border: 1px solid #aab8c0; border-radius: 6px; }
+input.invalid { border-color: #c62839; }
+small { display: block; color: #c62839; min-height: 18px; }
+#form button { width: 100%; margin-top: 8px; }
+#back { margin-top: 16px; }
+
+#message { padding: 12px; border-radius: 6px; }
+#message.success { background: #dcf3e3; color: #14622f; }
+#message.error { background: #fde2e4; color: #9b1c2b; }
+
+@media (max-width: 650px) {
+  #booking { grid-template-columns: 1fr; }
+  #slots { grid-template-columns: repeat(2, 1fr); }
+  #steps { grid-template-columns: repeat(2, 1fr); }
+}

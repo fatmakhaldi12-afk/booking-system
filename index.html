@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجز موعد مناقشة المشروع</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>مناقشة المشاريع النهائية</h1>
+    <p>احجز موعد مناقشة مشروعك مع محاضر المساق</p>
+  </header>
+
+  <main>
+    <nav aria-label="مراحل الحجز">
+      <ol id="steps"></ol>
+    </nav>
+
+    <p id="message" role="status" hidden></p>
+
+    <section class="card">
+      <h2 id="title"></h2>
+      <p id="subtitle"></p>
+
+      <div id="options"></div>
+
+      <div id="booking" hidden>
+        <div>
+          <div id="slots"></div>
+          <ul class="legend">
+            <li class="free">متاح</li>
+            <li class="booked">محجوز</li>
+            <li class="break">استراحة</li>
+          </ul>
+        </div>
+
+        <aside>
+          <p id="hint">اختر فترة متاحة ليظهر نموذج التسجيل.</p>
+
+          <form id="form" novalidate hidden>
+            <h3>بيانات الطالب</h3>
+            <p id="chosen"></p>
+
+            <label for="name">الاسم الكامل</label>
+            <input id="name" type="text" required minlength="3" maxlength="100"
+                   pattern="[A-Za-z\u0621-\u065F ]+">
+            <small id="nameError"></small>
+
+            <label for="studentId">الرقم الجامعي</label>
+            <input id="studentId" type="text" inputmode="numeric" required
+                   minlength="8" maxlength="8" pattern="[0-9]{8}">
+            <small id="studentIdError"></small>
+
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" required maxlength="100">
+            <small id="emailError"></small>
+
+            <label for="project">عنوان المشروع</label>
+            <input id="project" type="text" required minlength="5" maxlength="100">
+            <small id="projectError"></small>
+
+            <button type="submit">تأكيد الحجز</button>
+          </form>
+        </aside>
+      </div>
+
+      <button id="back" type="button">العودة للمرحلة السابقة</button>
+    </section>
+  </main>
+
+  <footer>البيانات محفوظة في هذا المتصفح فقط.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
